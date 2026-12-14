@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import block_search_permod as B  # noqa: E402
 from lsts.metrics import evaluate  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(ROOT), "results", "block_p3_strict")
+OUT = os.path.join(ROOT, "results", "block_p3_strict")
 DIRS = {"CW_to_PS": (("C", "W"), ("P", "S")), "PS_to_CW": (("P", "S"), ("C", "W"))}
 CONFIGS = list(itertools.product(range(1, 13), repeat=3))
 

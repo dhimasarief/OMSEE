@@ -6,3 +6,7 @@ weights
 outputs/
 *.log
 *.out
+
+/cache/
+/paper/figs/
+/paper/calibration_distributions.pdf

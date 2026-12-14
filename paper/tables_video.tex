@@ -1,0 +1,294 @@
+\newcommand{\VideoAllocation}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Mean video-level HTER (\%) at each GFLOP cap under Protocol~1.}
+\label{tab:video_allocation}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Encoder & Cap & All shared & Tie RGB/depth & Tie RGB/IR & Tie depth/IR & Unrestricted \\
+\midrule
+CLIP & 26.86 & 17.54 & 16.08 & 11.87 & 9.14 & 9.14 \\
+CLIP & 32.68 & 17.54 & 13.93 & 11.51 & 4.93 & 4.93 \\
+CLIP & 44.31 & 16.03 & 15.18 & 10.74 & 4.93 & 9.43 \\
+DINO & 26.86 & 16.14 & 21.03 & 14.76 & 9.61 & 9.42 \\
+DINO & 32.68 & 16.14 & 19.82 & 14.92 & 10.06 & 8.51 \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}
+
+\newcommand{\VideoContrasts}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Paired HTER differences (tie depth/IR minus comparator) with 95\% intervals in percentage points. The last column also resamples targets for Protocol~1 and masks for Protocol~2+.}
+\label{tab:video_contrasts}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Protocol & Comparator & Difference & Subjects & Joint resampling \\
+\midrule
+Protocol 1 & All shared & -12.61 & [-14.91, -10.76] & [-21.41, -4.24] \\
+Protocol 1 & Tie RGB/depth & -9.00 & [-11.06, -7.07] & [-15.67, -4.33] \\
+Protocol 1 & Tie RGB/IR & -6.58 & [-8.36, -4.45] & [-15.10, +0.27] \\
+Protocol 1 & Unrestricted & 0.00 & [-0.33, +0.20] & [-0.40, +0.17] \\
+Protocol 1 & Four heads & -0.29 & [-1.12, +1.38] & [-3.63, +3.11] \\
+Protocol 2+ & Exhaustive & -0.67 & [-1.39, +0.02] & [-1.52, +0.15] \\
+Protocol 2+ & Four heads & -0.41 & [-1.46, +0.99] & [-1.53, +1.07] \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}
+
+\newcommand{\VideoProtocols}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Video-level results by test-time condition, averaged across the four targets. All metrics are percentages.}
+\label{tab:video_protocols}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Condition & Readout & HTER & AUC & TPR at 1\% FPR \\
+\midrule
+Complete & Tie depth/IR & 4.93 & 98.95 & 82.15 \\
+Complete & Exhaustive & 6.02 & 98.59 & 78.02 \\
+Complete & Shared block & 7.57 & 97.62 & 69.77 \\
+Complete & Block 12 & 8.03 & 96.83 & 58.57 \\
+Complete & Four heads & 5.22 & 98.99 & 83.08 \\
+Depth omitted & Tie depth/IR & 9.44 & 95.94 & 59.90 \\
+Depth omitted & Exhaustive & 8.99 & 96.62 & 58.62 \\
+Depth omitted & Shared block & 11.39 & 94.86 & 50.44 \\
+Depth omitted & Block 12 & 11.87 & 93.53 & 48.99 \\
+Depth omitted & Four heads & 7.03 & 97.68 & 77.36 \\
+IR omitted & Tie depth/IR & 6.16 & 98.01 & 77.50 \\
+IR omitted & Exhaustive & 8.25 & 97.24 & 73.39 \\
+IR omitted & Shared block & 6.65 & 97.73 & 68.81 \\
+IR omitted & Block 12 & 10.07 & 95.76 & 55.58 \\
+IR omitted & Four heads & 9.37 & 96.49 & 69.64 \\
+Depth and IR omitted & Tie depth/IR & 12.31 & 94.35 & 55.14 \\
+Depth and IR omitted & Exhaustive & 11.83 & 94.79 & 51.56 \\
+Depth and IR omitted & Shared block & 11.84 & 94.42 & 54.65 \\
+Depth and IR omitted & Block 12 & 18.47 & 89.36 & 39.64 \\
+Depth and IR omitted & Four heads & 12.50 & 93.54 & 55.05 \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}
+
+\newcommand{\VideoMissingTargets}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Video-level HTER (\%) by target when one or both auxiliary inputs are omitted.}
+\label{tab:video_missing_targets}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Condition & Readout & W & S & P & C & Mean \\
+\midrule
+Depth omitted & Tie depth/IR & 6.21 & 17.67 & 3.16 & 10.73 & 9.44 \\
+Depth omitted & Exhaustive & 6.21 & 15.19 & 3.57 & 11.00 & 8.99 \\
+Depth omitted & Shared block & 4.55 & 14.32 & 10.20 & 16.50 & 11.39 \\
+Depth omitted & Block 12 & 1.89 & 18.53 & 9.29 & 17.77 & 11.87 \\
+Depth omitted & Four heads & 1.00 & 12.38 & 7.01 & 7.75 & 7.03 \\
+IR omitted & Tie depth/IR & 4.66 & 2.38 & 3.30 & 14.29 & 6.16 \\
+IR omitted & Exhaustive & 4.66 & 3.26 & 7.04 & 18.04 & 8.25 \\
+IR omitted & Shared block & 1.66 & 3.63 & 9.59 & 11.72 & 6.65 \\
+IR omitted & Block 12 & 3.78 & 7.18 & 15.31 & 14.01 & 10.07 \\
+IR omitted & Four heads & 1.11 & 2.35 & 16.79 & 17.24 & 9.37 \\
+Depth and IR omitted & Tie depth/IR & 11.53 & 13.47 & 3.16 & 21.06 & 12.31 \\
+Depth and IR omitted & Exhaustive & 11.53 & 10.34 & 4.95 & 20.51 & 11.83 \\
+Depth and IR omitted & Shared block & 6.10 & 13.81 & 5.99 & 21.47 & 11.84 \\
+Depth and IR omitted & Block 12 & 13.54 & 21.36 & 10.50 & 28.49 & 18.47 \\
+Depth and IR omitted & Four heads & 7.10 & 13.17 & 4.81 & 24.93 & 12.50 \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}
+
+\newcommand{\VideoControls}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Protocol~1 video-level HTER (\%) for the staged search and the controls subject to each target's realized exhaustive-compute budget.}
+\label{tab:video_controls}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Readout & W & S & P & C & Mean \\
+\midrule
+Exhaustive & 4.32 & 4.66 & 6.13 & 8.95 & 6.02 \\
+Shared at matched cap & 22.50 & 9.35 & 27.43 & 10.87 & 17.54 \\
+Tie depth/IR at matched cap & 4.32 & 4.65 & 3.88 & 6.88 & 4.93 \\
+Staged & 0.77 & 3.17 & 6.29 & 8.95 & 4.80 \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}
+
+\newcommand{\VideoMasks}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Protocol~2+ video results over five training masks. Entries report mean $\pm$ sample standard deviation in percentage points.}
+\label{tab:video_masks}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Readout & HTER & AUC & TPR at 1\% FPR \\
+\midrule
+Tie depth/IR & $6.86\pm0.90$ & $98.06\pm0.49$ & $71.25\pm2.51$ \\
+Exhaustive & $7.53\pm1.17$ & $97.70\pm0.68$ & $69.11\pm3.84$ \\
+Shared block & $9.33\pm0.41$ & $96.74\pm0.10$ & $63.30\pm1.32$ \\
+Block 12 & $12.64\pm0.77$ & $93.83\pm0.43$ & $44.99\pm1.59$ \\
+Four heads & $7.26\pm0.25$ & $97.98\pm0.21$ & $70.81\pm2.62$ \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}
+
+\newcommand{\VideoRgb}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Video-level HTER (\%) on RGB alone, by test dataset.}
+\label{tab:video_rgb}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Readout & W & S & P & C & Mean \\
+\midrule
+Exhaustive, depth and IR omitted & 11.53 & 10.34 & 4.95 & 20.51 & 11.83 \\
+RGB only, selected block & 4.42 & 18.45 & 5.85 & 20.37 & 12.27 \\
+RGB only, matched block & 5.76 & 14.37 & 5.99 & 23.52 & 12.41 \\
+RGB only, block 12 & 13.74 & 20.19 & 14.54 & 27.29 & 18.94 \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}
+
+\newcommand{\VideoThree}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Pooled video-level Protocol~3 results. All metrics are percentages.}
+\label{tab:video_three}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Direction & Readout & HTER & AUC & TPR at 1\% FPR \\
+\midrule
+CW$\rightarrow$PS & Tie depth/IR & 14.63 & 90.51 & 60.02 \\
+CW$\rightarrow$PS & Exhaustive & 5.76 & 98.61 & 77.67 \\
+CW$\rightarrow$PS & Shared block & 19.12 & 89.75 & 60.23 \\
+CW$\rightarrow$PS & Block 12 & 10.99 & 94.98 & 68.02 \\
+CW$\rightarrow$PS & Four heads & 18.14 & 90.16 & 61.79 \\
+PS$\rightarrow$CW & Tie depth/IR & 9.71 & 96.84 & 49.51 \\
+PS$\rightarrow$CW & Exhaustive & 12.82 & 95.29 & 50.10 \\
+PS$\rightarrow$CW & Shared block & 16.11 & 92.45 & 31.46 \\
+PS$\rightarrow$CW & Block 12 & 13.09 & 93.93 & 21.17 \\
+PS$\rightarrow$CW & Four heads & 9.99 & 96.91 & 56.50 \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}
+
+\newcommand{\VideoThreeTargets}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Protocol~3 video results by constituent test dataset. Each target's ROC is computed separately. All metrics are percentages.}
+\label{tab:video_three_targets}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Direction & Target & Readout & HTER & AUC & TPR at 1\% FPR \\
+\midrule
+CW$\rightarrow$PS & P & Tie depth/IR & 21.16 & 86.72 & 18.18 \\
+CW$\rightarrow$PS & P & Exhaustive & 11.43 & 95.26 & 37.47 \\
+CW$\rightarrow$PS & P & Shared block & 12.15 & 95.67 & 55.10 \\
+CW$\rightarrow$PS & P & Block 12 & 11.68 & 96.37 & 58.68 \\
+CW$\rightarrow$PS & P & Four heads & 8.99 & 97.53 & 69.42 \\
+CW$\rightarrow$PS & S & Tie depth/IR & 5.01 & 99.02 & 82.83 \\
+CW$\rightarrow$PS & S & Exhaustive & 4.30 & 99.17 & 85.17 \\
+CW$\rightarrow$PS & S & Shared block & 3.52 & 99.50 & 90.33 \\
+CW$\rightarrow$PS & S & Block 12 & 5.75 & 98.58 & 78.50 \\
+CW$\rightarrow$PS & S & Four heads & 3.01 & 99.65 & 92.00 \\
+PS$\rightarrow$CW & C & Tie depth/IR & 6.81 & 98.08 & 57.50 \\
+PS$\rightarrow$CW & C & Exhaustive & 15.19 & 93.37 & 34.75 \\
+PS$\rightarrow$CW & C & Shared block & 13.72 & 94.28 & 38.00 \\
+PS$\rightarrow$CW & C & Block 12 & 15.46 & 91.84 & 11.50 \\
+PS$\rightarrow$CW & C & Four heads & 10.73 & 96.56 & 59.00 \\
+PS$\rightarrow$CW & W & Tie depth/IR & 2.77 & 99.62 & 88.70 \\
+PS$\rightarrow$CW & W & Exhaustive & 0.66 & 99.97 & 99.13 \\
+PS$\rightarrow$CW & W & Shared block & 4.55 & 99.38 & 89.57 \\
+PS$\rightarrow$CW & W & Block 12 & 0.77 & 99.96 & 99.13 \\
+PS$\rightarrow$CW & W & Four heads & 1.66 & 99.96 & 98.26 \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}
+
+\newcommand{\VideoOperating}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Mean video-level target errors (\%) at thresholds fixed on reserved source subjects. EER and 1\% refer to the two source operating points.}
+\label{tab:video_operating}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+Condition & Readout & HTER (EER) & APCER (EER) & BPCER (EER) & HTER (1\%) & APCER (1\%) & BPCER (1\%) \\
+\midrule
+Complete & All shared & 41.24 & 24.95 & 57.52 & 39.77 & 20.58 & 58.96 \\
+Complete & Tie depth/IR & 18.08 & 8.08 & 28.09 & 15.88 & 21.54 & 10.21 \\
+Complete & Unrestricted & 17.86 & 7.59 & 28.14 & 17.07 & 23.97 & 10.17 \\
+Complete & Block 12 & 15.20 & 4.15 & 26.25 & 10.56 & 18.33 & 2.79 \\
+Complete & Four heads & 18.72 & 0.89 & 36.55 & 9.47 & 9.79 & 9.16 \\
+Depth omitted & Tie depth/IR & 26.93 & 16.67 & 37.18 & 25.20 & 30.48 & 19.92 \\
+IR omitted & Tie depth/IR & 16.24 & 8.49 & 23.98 & 17.65 & 27.19 & 8.11 \\
+Depth and IR omitted & Tie depth/IR & 27.71 & 4.52 & 50.90 & 26.41 & 21.01 & 31.81 \\
+Training omissions & Tie depth/IR & 14.71 & 9.39 & 20.03 & 18.07 & 29.85 & 6.30 \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}
+
+\newcommand{\VideoOperatingTargets}[1]{%
+\begin{benchmarktable}
+\centering
+\caption{Target video errors (\%) for the tied readout at the same two source operating points.}
+\label{tab:video_operating_targets}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+Condition & Target & HTER (EER) & APCER (EER) & BPCER (EER) & HTER (1\%) & APCER (1\%) & BPCER (1\%) \\
+\midrule
+Complete & W & 36.96 & 0.00 & 73.91 & 18.49 & 0.45 & 36.52 \\
+Complete & S & 12.39 & 23.44 & 1.33 & 27.42 & 54.35 & 0.50 \\
+Complete & P & 15.56 & 0.00 & 31.13 & 4.12 & 4.93 & 3.31 \\
+Complete & C & 7.43 & 8.86 & 6.00 & 13.47 & 26.44 & 0.50 \\
+Depth omitted & W & 47.39 & 0.00 & 94.78 & 35.22 & 0.00 & 70.43 \\
+Depth omitted & S & 33.41 & 62.15 & 4.67 & 45.84 & 89.69 & 2.00 \\
+Depth omitted & P & 3.71 & 1.64 & 5.79 & 9.38 & 18.75 & 0.00 \\
+Depth omitted & C & 23.19 & 2.87 & 43.50 & 10.37 & 13.49 & 7.25 \\
+IR omitted & W & 9.62 & 19.23 & 0.00 & 28.28 & 56.56 & 0.00 \\
+IR omitted & S & 28.51 & 0.03 & 57.00 & 14.85 & 0.03 & 29.67 \\
+IR omitted & P & 10.80 & 0.66 & 20.94 & 5.07 & 9.87 & 0.28 \\
+IR omitted & C & 16.02 & 14.05 & 18.00 & 22.41 & 42.31 & 2.50 \\
+Depth and IR omitted & W & 11.50 & 9.95 & 13.04 & 20.81 & 41.63 & 0.00 \\
+Depth and IR omitted & S & 49.67 & 0.00 & 99.33 & 46.76 & 0.03 & 93.50 \\
+Depth and IR omitted & P & 4.36 & 6.25 & 2.48 & 12.83 & 25.66 & 0.00 \\
+Depth and IR omitted & C & 45.30 & 1.86 & 88.75 & 25.25 & 16.74 & 33.75 \\
+Training omissions & W & 33.91 & 0.00 & 67.83 & 12.17 & 0.00 & 24.35 \\
+Training omissions & S & 7.20 & 9.39 & 5.00 & 24.27 & 48.22 & 0.33 \\
+Training omissions & P & 4.61 & 5.92 & 3.31 & 16.28 & 32.57 & 0.00 \\
+Training omissions & C & 13.12 & 22.24 & 4.00 & 19.55 & 38.60 & 0.50 \\
+\bottomrule
+\end{tabular}
+\pairedtext{#1}
+\end{benchmarktable}
+}

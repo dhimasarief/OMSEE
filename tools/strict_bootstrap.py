@@ -33,7 +33,7 @@ import block_baseline as BB  # noqa: E402  (subject_ids, rows_of)
 import block_search_permod as B  # noqa: E402
 from lsts.metrics import evaluate  # noqa: E402
 
-RES = os.path.join(os.path.dirname(ROOT), "results", "block_strict")
+RES = os.path.join(ROOT, "results", "block_strict")
 NB = 1000
 DS = B.DS
 CONTRASTS = [("search", "uniform"), ("search", "fixed12"), ("search", "fixed4")]
@@ -115,7 +115,7 @@ def main():
                      for k, v in out["P1_P2_P2plus"][cond].items()}, flush=True)
 
     # Protocol 3: pooled test sets, subject-level bootstrap only
-    P3RES = os.path.join(os.path.dirname(ROOT), "results", "block_p3_strict")
+    P3RES = os.path.join(ROOT, "results", "block_p3_strict")
     p3 = os.path.join(P3RES, "p3_strict.json")
     if os.path.exists(p3):
         for name in ["CW_to_PS", "PS_to_CW"]:

@@ -24,10 +24,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from lsts.metrics import evaluate  # noqa: E402
-from lsts.data import read_list  # noqa: E402
+from lsts.data import load_paths_config, read_list  # noqa: E402
 from block_search_permod import DS, load_split, feat, probe, loso_score  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(ROOT), "results", "block_baseline")
+OUT = os.path.join(ROOT, "results", "block_baseline")
 BENCH = os.path.join(ROOT, "MMDG-Benchmark")
 CACHE_P_IDS = None
 B = 1000
@@ -48,7 +48,7 @@ def subject_ids(d, rows):
         return [r[0].split("/")[2].split("_")[0] for r, _ in rows]
     if d == "P":
         code2subj = {}
-        root = r"F:\Dataset_Fas\DATASET CPSW\PADISI_USC\padisi_USC_FACE_MULTI_SPECTRAL_preprocessed"
+        root = load_paths_config(os.path.join(ROOT, "configs", "paths.json"))["P"]["root"]
         for f in os.listdir(root):
             m = re.match(r"ID_([0-9a-f]+)_([0-9a-z]{8})_", f)
             if m:

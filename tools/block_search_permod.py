@@ -28,8 +28,8 @@ from lsts.metrics import evaluate  # noqa: E402
 DS = ["C", "P", "S", "W"]
 NB = 12
 LAM = 1e-3
-CACHE = os.path.join(os.path.dirname(ROOT), "cache")
-OUT = os.path.join(os.path.dirname(ROOT), "results", "block_search_permod")
+CACHE = os.environ.get("OFCLIP_FEATURE_CACHE", os.path.join(ROOT, "cache"))
+OUT = os.path.join(ROOT, "results", "block_search_permod")
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 MOD = {"rgb": 0, "depth": 1, "ir": 2}
 

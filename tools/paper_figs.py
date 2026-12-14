@@ -17,7 +17,7 @@ import block_search_permod as bsp
 from block_search_permod import DS, MOD, load_split, feat, probe, loso_score, test_score
 from lsts.metrics import evaluate
 
-OUT = os.path.join(os.path.dirname(ROOT), "results", "paper_figs")
+OUT = os.path.join(ROOT, "results", "paper_figs")
 CHOSEN = (9, 1, 1)
 LAMS = [1e-4, 1e-3, 1e-2, 1e-1, 1.0]
 

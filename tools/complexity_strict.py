@@ -31,7 +31,7 @@ torch.manual_seed(0)
 cm = clip.load("ViT-B/16", device="cpu", jit=False)[0].float().to(dev).eval()
 v = cm.visual
 n_vis = sum(p.numel() for p in v.parameters())
-OUT = os.path.join(os.path.dirname(ROOT), "results", "block_strict")
+OUT = os.path.join(ROOT, "results", "block_strict")
 
 sel = selections()
 READOUTS = {}

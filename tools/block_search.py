@@ -34,8 +34,8 @@ DS = ["C", "P", "S", "W"]
 NB = 12          # blocks of ViT-B/16
 SIZE = 4         # number of blocks per set (LSTS uses 4)
 LAM = 1e-3       # L2 weight of the probe, as in LSTS
-CACHE = os.path.join(os.path.dirname(ROOT), "cache")
-OUT = os.path.join(os.path.dirname(ROOT), "results", "block_search")
+CACHE = os.environ.get("OFCLIP_FEATURE_CACHE", os.path.join(ROOT, "cache"))
+OUT = os.path.join(ROOT, "results", "block_search")
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 
 

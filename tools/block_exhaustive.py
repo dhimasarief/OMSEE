@@ -18,7 +18,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import block_search_permod as bs  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(bs.ROOT), "results", "block_exhaustive")
+OUT = os.path.join(bs.ROOT, "results", "block_exhaustive")
 
 
 def main():

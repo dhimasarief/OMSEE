@@ -1,6 +1,36 @@
-# OFCLIP: per-target block selection for a frozen CLIP readout (multimodal face anti-spoofing)
+# OFCLIP: Allocating Encoder Depth Across Modalities for Compute-Constrained Face Anti-Spoofing
 
-Code and results for the paper "Source-Optimized ..." (IEEE TIFS submission). The method reads each modality (RGB, depth, IR) of a frozen CLIP ViT-B/16 at one transformer block, averages its patch tokens, and feeds the concatenated features to one class-balanced L2-regularized logistic head (2,305 trained parameters). The block of each modality is chosen per held-out dataset by leave-one-source-out (LOSO) validation on the other three MMDG datasets only.
+Code and aggregate results for the manuscript. The method reads each modality (RGB, depth, IR) of a frozen CLIP ViT-B/16 at one transformer block, averages its patch tokens, and feeds the concatenated features to one class-balanced L2-regularized logistic head (2,305 trained parameters). The block of each modality is chosen per held-out dataset by leave-one-source-out (LOSO) validation on the other three MMDG datasets only.
+
+## Reproduce the video-level results
+
+Regenerate the controlled-comparison LaTeX tables directly from the committed aggregate metrics. This step needs Python and does not require access to the datasets.
+
+```sh
+python paper/render_video_results.py
+```
+
+For a full rerun, install `requirements.txt` in a Python environment with a CUDA-capable PyTorch build. Copy `configs/paths.example.json` to `configs/paths.json` and fill in your licensed dataset paths. Keep the original PADISI-Face NPZ filenames so that videos can be associated with subjects for the bootstrap. The evaluator expects all rows from the official split lists.
+
+Copy the `MMDG-Benchmark/` directory from [MMDG++ at e7904a0](https://github.com/lxbuaa/mmdg_plus_plus/tree/e7904a0b5d94fd5c6d512cc5a97aa4232d6ae32f/MMDG-Benchmark) to the root of this repository. For DINO, download the [official ViT-B/16 checkpoint](https://dl.fbaipublicfiles.com/dino/dino_vitbase16_pretrain/dino_vitbase16_pretrain.pth) and save it as `weights/dino_vitbase16_pretrain.pth`.
+
+From the repository root, run:
+
+```sh
+python tools/block_search.py --stage extract
+python paper/dino_replication.py
+python paper/video_evaluation.py --target C
+python paper/video_evaluation.py --target P
+python paper/video_evaluation.py --target S
+python paper/video_evaluation.py --target W
+python paper/video_evaluation.py --aggregate
+python paper/render_video_results.py
+python paper/plot_clean_calibration.py --video
+```
+
+These commands use the committed source-selected block allocations and the archived readout logits in `results/`. The evaluator fits the additional readouts, averages frame bona fide probabilities per recording, and computes video-level target-EER HTER, AUC and low-FPR TPR. It also recalibrates the fixed thresholds on source videos, evaluates five paired training masks, and reports constituent target metrics for Protocol 3. The `paper/` scripts include the source selection, calibration partition and held-out WMCA experiments. For the WMCA transfer check, run `paper/acquisition_holdout.py --metadata <Grandtest CSV>` with and without `--thermal` using the synchronized official streams.
+
+The default feature and intermediate results directory is `cache/`. Set `OFCLIP_FEATURE_CACHE` to use an existing compatible feature cache. See `paper/video_evaluation.json` for the aggregate scores and `paper/tables_video.tex` for the generated tables. The scripts and results described below include earlier frame-level analyses.
 
 ## Layout
 

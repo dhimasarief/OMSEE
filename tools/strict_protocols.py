@@ -29,13 +29,13 @@ import block_search_permod as B  # noqa: E402
 import block_protocols as P  # noqa: E402
 from lsts.metrics import evaluate  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(ROOT), "results", "block_strict")
+OUT = os.path.join(ROOT, "results", "block_strict")
 DS = B.DS
 CONDS = {"P1": (), "P2_D": ("depth",), "P2_I": ("ir",), "P2_DI": ("depth", "ir"), "P2plus": None}
 
 
 def selections():
-    rows = [json.loads(l) for l in open(os.path.join(os.path.dirname(ROOT), "results", "block_exhaustive",
+    rows = [json.loads(l) for l in open(os.path.join(ROOT, "results", "block_exhaustive",
                                                     "loso_all.jsonl"), encoding="utf-8")]
     uni = [r for r in rows if r["cfg"][0] == r["cfg"][1] == r["cfg"][2]]
     assert len(rows) == 1728 and len(uni) == 12

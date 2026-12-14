@@ -12,7 +12,7 @@ import numpy as np  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAPER = os.path.join(os.path.dirname(ROOT), "paper_tifs", "figs")
-D = json.load(open(os.path.join(os.path.dirname(ROOT), "results", "block_strict", "paper_figs_strict.json")))
+D = json.load(open(os.path.join(ROOT, "results", "block_strict", "paper_figs_strict.json")))
 
 plt.rcParams.update({"font.size": 8, "font.family": "serif"})
 

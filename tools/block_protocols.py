@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from lsts.metrics import evaluate  # noqa: E402
 from block_search_permod import DS, LAM, dev, load_split, feat  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(ROOT), "results", "block_protocols")
+OUT = os.path.join(ROOT, "results", "block_protocols")
 MODS = ["rgb", "depth", "ir"]
 DROPS = {"D": ("depth",), "I": ("ir",), "DI": ("depth", "ir")}
 READOUTS = {

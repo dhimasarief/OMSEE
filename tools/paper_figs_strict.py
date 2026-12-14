@@ -24,7 +24,7 @@ import block_search_permod as B  # noqa: E402
 import strict_protocols as S  # noqa: E402
 from lsts.metrics import evaluate  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(ROOT), "results", "block_strict")
+OUT = os.path.join(ROOT, "results", "block_strict")
 DS = B.DS
 
 
@@ -52,7 +52,7 @@ def share(cfg, Xtr_raw, ytr):
 
 
 def main():
-    rows = [json.loads(l) for l in open(os.path.join(os.path.dirname(ROOT), "results", "block_exhaustive",
+    rows = [json.loads(l) for l in open(os.path.join(ROOT, "results", "block_exhaustive",
                                                     "loso_all.jsonl"), encoding="utf-8")]
     uni = {r["cfg"][0]: r for r in rows if r["cfg"][0] == r["cfg"][1] == r["cfg"][2]}
     train = {d: B.load_split(d, "train") for d in DS}

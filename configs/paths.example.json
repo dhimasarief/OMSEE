@@ -43,7 +43,7 @@
       ]
     },
     "depth_norm": "raw",
-    "_note": "Folder of padisi_USC_FACE_MULTI_SPECTRAL_preprocessed/*.npz; data[0] is (22,320,256) in [0,1]. skip_bad_files=true skips unreadable files (in our copy, 019fa6b0.npz of P-test was corrupt).",
-    "skip_bad_files": true
+    "_note": "Use the directory of preprocessed NPZ trials with the original ID_<subject>_<trial>_ filenames. The paper uses all official list rows. Replace missing or unreadable files before extracting features.",
+    "skip_bad_files": false
   }
 }
