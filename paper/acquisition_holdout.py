@@ -4,7 +4,6 @@ import argparse
 import csv
 import json
 import sys
-from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
@@ -82,32 +81,14 @@ def main(metadata, workers, thermal):
     sources = [d for d in DS if d != "W"]
     train = {d: B.load_split(d, "train") for d in sources}
     yfit = torch.from_numpy(np.concatenate([train[d][1] for d in sources])).to(B.dev)
-    groups = defaultdict(list)
-    for i, v in enumerate(ids):
-        groups[v].append(i)
-    by_video = sorted(groups)
-    y_video = np.array([labels[groups[v][0]] for v in by_video])
-    assert all(labels[i] == label for v, label in zip(by_video, y_video) for i in groups[v])
-    partitions = {"all": np.arange(len(by_video))}
-    for period in sorted(set(periods.values())):
-        take = np.array([i for i, v in enumerate(by_video) if periods[v] == period])
-        if min(np.bincount(y_video[take], minlength=2)) >= 10:
-            partitions[period] = take
-    report = {"thermal": thermal, "frames": len(ds), "videos": len(by_video), "clients": n_clients,
-              "strata": {n: {"bonafide": int(y_video[ii].sum()), "attacks": int((1 - y_video[ii]).sum())}
-                         for n, ii in partitions.items()}, "families": {}}
+    report = {"thermal": thermal, "frames": len(ds), "recordings": len(set(ids)),
+              "clients": n_clients, "families": {}}
     for family, config in locked.items():
         xfit = torch.cat([B.feat(train[d][0], config) for d in sources])
         logits = B.probe(xfit, yfit, B.feat(xtest, config))
-        video_scores = np.array([logits[groups[v]].mean() for v in by_video])
-        results = {}
-        for name, take in partitions.items():
-            result = evaluate(video_scores[take], y_video[take])
-            results[name] = {k: result[k] for k in ("HTER", "AUC")}
-        frame = evaluate(logits, np.array(labels))
-        report["families"][family] = {"blocks": config, "video": results,
-            "frame": {k: frame[k] for k in ("HTER", "AUC")}}
-        print(family, config, results, flush=True)
+        frame = evaluate(logits, np.asarray(labels))
+        report["families"][family] = {"blocks": config, "frame": {k: frame[k] for k in ("HTER", "AUC")}}
+        print(family, config, report["families"][family]["frame"], flush=True)
     output = "thermal_holdout.json" if thermal else "acquisition_holdout.json"
     (PAPER / output).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 

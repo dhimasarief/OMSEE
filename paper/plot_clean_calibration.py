@@ -3,7 +3,6 @@
 import argparse
 import json
 import os
-import tempfile
 from pathlib import Path
 from statistics import fmean
 
@@ -78,7 +77,7 @@ def write_tables(results):
     (PAPER / "table_clean_calibration.tex").write_text("\n".join(lines), encoding="utf-8")
 
 
-def plot_readout(name, scores, results, title=False, video=False):
+def plot_readout(name, scores, results, title=False):
     fig, axes = plt.subplots(2, 2, figsize=(7.05, 4.5), sharey=True, layout="constrained")
     for target, ax in zip(TARGETS, axes.flat):
         result = results[target][name]["conditions"]["P1"]
@@ -99,12 +98,10 @@ def plot_readout(name, scores, results, title=False, video=False):
         ax.grid(axis="y", alpha=0.25, linewidth=0.5)
         ax.spines[["top", "right"]].set_visible(False)
         ax.tick_params(labelsize=8)
-        if video:
-            ax.set_xlim(-0.02, 1.02)
     axes[0, 0].set_ylabel("Cumulative fraction", fontsize=9)
     axes[1, 0].set_ylabel("Cumulative fraction", fontsize=9)
     for ax in axes[1]:
-        ax.set_xlabel("Mean frame bona fide probability" if video else "Bona fide logit", fontsize=9)
+        ax.set_xlabel("Bona fide logit", fontsize=9)
     legend = [
         Line2D([], [], color=ATTACK, label="Attack"),
         Line2D([], [], color=BONA_FIDE, label="Bona fide"),
@@ -123,24 +120,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scores", type=Path,
                         help="Path to the score archive")
-    parser.add_argument("--video", action="store_true")
     args = parser.parse_args()
-    experiment = "video_evaluation" if args.video else "clean_calibration"
-    results = json.loads((PAPER / f"{experiment}.json").read_text(encoding="utf-8"))["targets"]
+    results = json.loads((PAPER / "frame_evaluation.json").read_text(encoding="utf-8"))["targets"]
+    results = {target: row["clean"] for target, row in results.items()}
     plt.rcParams.update({"font.family": "serif", "pdf.fonttype": 42})
-    temp = Path(tempfile.gettempdir())
-    if args.video:
-        (PAPER / "figs").mkdir(exist_ok=True)
-        results = {target: row["clean"] for target, row in results.items()}
-        features = Path(os.environ.get("OFCLIP_FEATURE_CACHE", PAPER.parent / "cache"))
-        archive = args.scores or features / "video_evaluation" / "video_calibration_scores.npz"
-        with np.load(archive) as scores:
-            fig = plot_readout("tied", scores, results, video=True)
-            fig.savefig(PAPER / "figs" / "fig_video_calibration.pdf")
-            plt.close(fig)
-        return
+    (PAPER / "figs").mkdir(exist_ok=True)
+    default_cache = Path(os.environ.get("OFCLIP_FEATURE_CACHE", PAPER.parent / "cache"))
     write_tables(results)
-    archive = args.scores or temp / "paper_tifs_clean_calibration" / "scores.npz"
+    archive = args.scores or default_cache / "frame_evaluation" / "frame_calibration_scores.npz"
     with np.load(archive) as scores, PdfPages(PAPER / "calibration_distributions.pdf") as supplement:
         for name in READOUTS:
             fig = plot_readout(name, scores, results, title=True)
