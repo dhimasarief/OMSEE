@@ -32,6 +32,24 @@ These commands use the committed source-selected block allocations and the archi
 
 The default feature and intermediate results directory is `cache/`. Set `OFCLIP_FEATURE_CACHE` to use an existing compatible feature cache. See `paper/frame_evaluation.json` for the aggregate scores and `paper/floats/` for the generated tables. The scripts and results described below include earlier analyses.
 
+## Reproduce the compute measurements
+
+`paper/allocation_cost.json` contains the raw wall-clock measurements, candidate and fold-fit counts, selected block triplets, and the three inference timing runs per readout and target. Regenerate the cost tables from these measurements with:
+
+```sh
+python paper/render_allocation_cost.py
+```
+
+To repeat the measurements, first extract the CLIP training features as described above. Run the two stages sequentially with the GPU otherwise idle:
+
+```sh
+python paper/measure_allocation_cost.py --stage inference
+python paper/measure_allocation_cost.py --stage search
+python paper/render_allocation_cost.py
+```
+
+The inference stage uses GPU-resident inputs, FP32, and batch size one. The reported search timings are for the CASIA-CeFA held-out split (the default), starting from cached features. The tied and capped unrestricted searches each fit every candidate in each of the three source validation folds. To additionally time the other targets, pass `--targets C P S W` to the search stage. Before repeating the measurements, move the committed JSON to a separate location. The search stage resumes completed split runs recorded in that file.
+
 ## Layout
 
 - `lsts/` : data loading, metrics and templates used by the scripts.
