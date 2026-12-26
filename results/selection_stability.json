@@ -12,21 +12,33 @@
     ],
     "margin_pp": 0.033560438925171354,
     "omit": {
-      "P": [
-        9,
-        1,
-        1
-      ],
-      "S": [
-        10,
-        2,
-        3
-      ],
-      "W": [
-        9,
-        2,
-        1
-      ]
+      "P": {
+        "winner": [
+          9,
+          1,
+          1
+        ],
+        "rank_of_original": 2,
+        "advantage_over_common_pp": 11.201556524594414
+      },
+      "S": {
+        "winner": [
+          10,
+          2,
+          3
+        ],
+        "rank_of_original": 19,
+        "advantage_over_common_pp": 4.061823532723921
+      },
+      "W": {
+        "winner": [
+          9,
+          2,
+          1
+        ],
+        "rank_of_original": 1,
+        "advantage_over_common_pp": 3.5341817692168878
+      }
     }
   },
   "P": {
@@ -42,21 +54,33 @@
     ],
     "margin_pp": 0.13706087244552467,
     "omit": {
-      "C": [
-        10,
-        7,
-        3
-      ],
-      "S": [
-        3,
-        1,
-        11
-      ],
-      "W": [
-        9,
-        7,
-        3
-      ]
+      "C": {
+        "winner": [
+          10,
+          7,
+          3
+        ],
+        "rank_of_original": 1,
+        "advantage_over_common_pp": 2.882652918914104
+      },
+      "S": {
+        "winner": [
+          3,
+          1,
+          11
+        ],
+        "rank_of_original": 3,
+        "advantage_over_common_pp": 3.353311754809452
+      },
+      "W": {
+        "winner": [
+          9,
+          7,
+          3
+        ],
+        "rank_of_original": 3,
+        "advantage_over_common_pp": 2.7949593910197024
+      }
     }
   },
   "S": {
@@ -72,21 +96,33 @@
     ],
     "margin_pp": 0.5767620815800019,
     "omit": {
-      "C": [
-        10,
-        6,
-        9
-      ],
-      "P": [
-        8,
-        2,
-        1
-      ],
-      "W": [
-        7,
-        1,
-        1
-      ]
+      "C": {
+        "winner": [
+          10,
+          6,
+          9
+        ],
+        "rank_of_original": 224,
+        "advantage_over_common_pp": -1.5127542325903853
+      },
+      "P": {
+        "winner": [
+          8,
+          2,
+          1
+        ],
+        "rank_of_original": 1,
+        "advantage_over_common_pp": 6.017988198863776
+      },
+      "W": {
+        "winner": [
+          7,
+          1,
+          1
+        ],
+        "rank_of_original": 2,
+        "advantage_over_common_pp": 4.727367681318469
+      }
     }
   },
   "W": {
@@ -102,21 +138,33 @@
     ],
     "margin_pp": 0.5815266412212274,
     "omit": {
-      "C": [
-        9,
-        1,
-        4
-      ],
-      "P": [
-        8,
-        1,
-        1
-      ],
-      "S": [
-        8,
-        1,
-        1
-      ]
+      "C": {
+        "winner": [
+          9,
+          1,
+          4
+        ],
+        "rank_of_original": 11,
+        "advantage_over_common_pp": 4.251541790315233
+      },
+      "P": {
+        "winner": [
+          8,
+          1,
+          1
+        ],
+        "rank_of_original": 1,
+        "advantage_over_common_pp": 8.836548854301771
+      },
+      "S": {
+        "winner": [
+          8,
+          1,
+          1
+        ],
+        "rank_of_original": 1,
+        "advantage_over_common_pp": 7.637488844379661
+      }
     }
   }
 }
