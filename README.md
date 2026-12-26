@@ -49,19 +49,24 @@ The order of the TPE trials can differ slightly between platforms because of flo
 | Extract features | `python scripts/extract_features.py --encoder clip` | `cache/clip` |
 | Score all triplets on the source domains | `python scripts/score_triplets.py` | `results/source_folds/clip` (included) |
 | Select the exits with TPE | `python scripts/search_tpe.py --evaluate` | `results/tpe.json` |
-| Protocols 1, 2, 2+, and 3 | `python scripts/evaluate.py` | `results/benchmark.json` |
-| Limits on the executed blocks | `python scripts/controls.py --bootstrap` | `results/controls_clip.json`, `results/bootstrap.json` |
+| Separate exits, common exit, and block 12 under Protocols 1, 2, 2+, and 3 | `python scripts/evaluate.py` | `results/benchmark.json` |
 | Selection stability | `python scripts/selection_stability.py` | `results/selection_stability.json` |
 | GFLOPs and throughput | `python scripts/measure_cost.py` | `results/cost.json` |
 | Patch contributions | `python scripts/render_spoof_evidence.py` | `results/fig_spoof_evidence.pdf` |
 
-The DINO control uses the same steps:
+The DINO comparison searches the 165 triplets that execute at most 11 blocks in total:
 
 ```sh
 python scripts/extract_features.py --encoder dino
 python scripts/score_triplets.py --encoder dino --limit 11 --splits C P S W
 python scripts/controls.py --encoder dino
 ```
+
+## Additional controls
+
+`python scripts/controls.py --bootstrap` repeats the CLIP comparison with at most 9, 11, or 15 executed blocks in total, and adds a structure in which depth and infrared share one exit. These controls are not part of the paper. The configuration in the paper uses no limit, because choosing a limit from these results would require target data.
+
+## Notes
 
 Features are stored in `cache/`. Set `OMSEE_CACHE` to use another folder. Rerunning a script replaces its result file. To score the CLIP triplets again, first move `results/source_folds/clip`, because `score_triplets.py` skips stored triplets.
 
@@ -71,7 +76,7 @@ Features are stored in `cache/`. Set `OMSEE_CACHE` to use another folder. Rerunn
 - `omsee/readout.py`: linear readout, missing modalities, source-only objective, and selection
 - `omsee/data.py`, `omsee/metrics.py`, `omsee/subjects.py`: data loading, HTER and AUC, subject resampling
 - `scripts/`: one script for each experiment
-- `results/`: results reported in the paper
+- `results/`: stored results. `controls_clip.json` and `bootstrap.json` hold additional controls that the paper does not report
 
 GFLOPs count multiplications and additions separately. Results of the other methods in the paper are taken from their publications.
 
