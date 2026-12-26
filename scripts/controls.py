@@ -1,7 +1,6 @@
-"""Exit configurations with the DINO encoder, and with CLIP under limits on the number of executed blocks.
+"""Additional controls that the paper does not report: exits under limits on the number of executed blocks.
 
-The DINO results are the lower group of Protocol 1 in Table 4. The CLIP limits are additional controls that the paper
-does not report. For CLIP without a limit, see evaluate.py.
+For the results without a limit, see evaluate.py (CLIP) and dino.py (DINO).
 
 Separate exits, depth and IR sharing one exit, and one common exit are selected with the same source-only objective.
 Writes results/controls_<encoder>.json. With --bootstrap, also resamples targets and test subjects to obtain the

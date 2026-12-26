@@ -54,17 +54,17 @@ The order of the TPE trials can differ slightly between platforms because of flo
 | GFLOPs and throughput | `python scripts/measure_cost.py` | `results/cost.json` |
 | Patch contributions | `python scripts/render_spoof_evidence.py` | `results/fig_spoof_evidence.pdf` |
 
-The DINO comparison searches the 165 triplets that execute at most 11 blocks in total:
+The DINO comparison uses the same steps:
 
 ```sh
 python scripts/extract_features.py --encoder dino
-python scripts/score_triplets.py --encoder dino --limit 11 --splits C P S W
-python scripts/controls.py --encoder dino
+python scripts/score_triplets.py --encoder dino --splits C P S W
+python scripts/dino.py                   # results/dino.json
 ```
 
 ## Additional controls
 
-`python scripts/controls.py --bootstrap` repeats the CLIP comparison with at most 9, 11, or 15 executed blocks in total, and adds a structure in which depth and infrared share one exit. These controls are not part of the paper. The configuration in the paper uses no limit, because choosing a limit from these results would require target data.
+`python scripts/controls.py --bootstrap` repeats the CLIP comparison with at most 9, 11, or 15 executed blocks in total, and adds a structure in which depth and infrared share one exit. `python scripts/controls.py --encoder dino` does the same for DINO with at most 11 blocks. These controls are not part of the paper. The configuration in the paper uses no limit, because choosing a limit from these results would require target data.
 
 ## Notes
 
@@ -76,7 +76,7 @@ Features are stored in `cache/`. Set `OMSEE_CACHE` to use another folder. Rerunn
 - `omsee/readout.py`: linear readout, missing modalities, source-only objective, and selection
 - `omsee/data.py`, `omsee/metrics.py`, `omsee/subjects.py`: data loading, HTER and AUC, subject resampling
 - `scripts/`: one script for each experiment
-- `results/`: stored results. `controls_clip.json` and `bootstrap.json` hold additional controls that the paper does not report
+- `results/`: stored results. `controls_clip.json`, `controls_dino.json`, and `bootstrap.json` hold additional controls that the paper does not report
 
 GFLOPs count multiplications and additions separately. Results of the other methods in the paper are taken from their publications.
 
