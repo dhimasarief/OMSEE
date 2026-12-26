@@ -1,0 +1,8 @@
+{
+  "comparison": "shared_depth_ir - common, CLIP, 11 blocks",
+  "difference_pp": -13.36311594147492,
+  "ci95": [
+    -21.435873878388914,
+    -5.551726925268545
+  ]
+}

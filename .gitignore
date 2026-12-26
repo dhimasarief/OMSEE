@@ -1,14 +1,6 @@
 __pycache__/
 *.pyc
 configs/paths.json
-MMDG-Benchmark
-weights
-outputs/
-*.log
-*.out
-
-/cache/
-/paper/figs/
-/paper/calibration_distributions.pdf
-
-/paper/floats/
+MMDG-Benchmark/
+weights/
+cache/

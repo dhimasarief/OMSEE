@@ -1,89 +1,80 @@
-# OFCLIP: Allocating Encoder Depth Across Modalities for Compute-Constrained Face Anti-Spoofing
+# Optimizing Modality-Specific Encoder Exits for Domain-Generalized Multimodal Face Anti-Spoofing
 
-Code and aggregate results for the manuscript. The method reads each modality (RGB, depth, IR) of a frozen CLIP ViT-B/16 at one transformer block, averages its patch tokens, and feeds the concatenated features to one class-balanced L2-regularized logistic head (2,305 trained parameters). The block of each modality is chosen per held-out dataset by leave-one-source-out (LOSO) validation on the other three MMDG datasets only.
+Code and results for the paper by Dhimas Arief Dharmawan and Susanto Rahardja.
 
-## Reproduce the sample-level results
+RGB, depth, and infrared images pass through one frozen CLIP ViT-B/16. Each modality leaves the encoder at its own transformer block. The patch averages at the three exits are concatenated and scored by one linear readout with 2,305 trained parameters. The exits are selected with a Tree-structured Parzen Estimator (TPE) from the leave-one-source-out error, so the target domain is not used. A sensor that is missing at test time is handled by setting its standardized features to zero, without retraining.
 
-Regenerate the controlled-comparison LaTeX tables directly from the committed aggregate metrics. This step needs Python and does not require access to the datasets.
+## Results
 
-```sh
-python paper/render_frame_results.py
-```
+HTER (%), averaged over the targets of each protocol.
 
-For a full rerun, install `requirements.txt` in a Python environment with a CUDA-capable PyTorch build. Copy `configs/paths.example.json` to `configs/paths.json` and fill in your licensed dataset paths. Keep the original PADISI-Face NPZ filenames so that videos can be associated with subjects for the bootstrap. The evaluator expects all rows from the official split lists.
+| Readout | Protocol 1 | Protocol 2 | Protocol 2+ | Protocol 3 |
+|---|---|---|---|---|
+| Separate exits (proposed) | 6.59 | 10.53 | 8.21 ± 1.16 | 10.69 |
+| Common exit | 8.94 | 11.87 | 10.52 ± 0.30 | 14.55 |
+| Block 12 | 10.16 | 15.79 | 15.06 ± 0.69 | 13.93 |
 
-Copy the `MMDG-Benchmark/` directory from [MMDG++ at e7904a0](https://github.com/lxbuaa/mmdg_plus_plus/tree/e7904a0b5d94fd5c6d512cc5a97aa4232d6ae32f/MMDG-Benchmark) to the root of this repository. For DINO, download the [official ViT-B/16 checkpoint](https://dl.fbaipublicfiles.com/dino/dino_vitbase16_pretrain/dino_vitbase16_pretrain.pth) and save it as `weights/dino_vitbase16_pretrain.pth`.
+Selected exits (RGB, depth, infrared):
 
-From the repository root, run:
+| Target | Exits | HTER (%) | AUC (%) |
+|---|---|---|---|
+| WMCA | (8, 1, 1) | 4.62 | 99.12 |
+| CASIA-SURF | (8, 2, 1) | 5.68 | 98.57 |
+| PADISI-Face | (10, 7, 3) | 6.13 | 99.00 |
+| CASIA-CeFA | (9, 2, 1) | 9.94 | 96.70 |
+| Protocol 3, CW to PS | (4, 8, 9) | 6.88 | 98.06 |
+| Protocol 3, PS to CW | (10, 2, 9) | 14.50 | 94.16 |
 
-```sh
-python tools/block_search.py --stage extract
-python paper/dino_replication.py
-python paper/frame_evaluation.py --target C
-python paper/frame_evaluation.py --target P
-python paper/frame_evaluation.py --target S
-python paper/frame_evaluation.py --target W
-python paper/frame_evaluation.py --aggregate
-python paper/render_frame_results.py
-python paper/plot_clean_calibration.py
-```
+## Run without data or a GPU
 
-These commands use the committed source-selected block allocations and the archived readout logits in `results/`. The evaluator fits the additional readouts and computes target-EER HTER, AUC, and low-FPR TPR from one score per listed test sample. Each synchronized frame triplet contributes one sample, and PADISI-Face contributes one sample per listed trial. The evaluator also fits thresholds on reserved source subjects, evaluates five paired training masks, and reports constituent target metrics for Protocol 3. The `paper/` scripts include the source selection, calibration partition and held-out WMCA experiments. For the WMCA transfer check, run `paper/acquisition_holdout.py --metadata <Grandtest CSV>` with and without `--thermal` using the synchronized official streams.
-
-The default feature and intermediate results directory is `cache/`. Set `OFCLIP_FEATURE_CACHE` to use an existing compatible feature cache. See `paper/frame_evaluation.json` for the aggregate scores and `paper/floats/` for the generated tables. The scripts and results described below include earlier analyses.
-
-## Reproduce the compute measurements
-
-`paper/allocation_cost.json` contains the raw wall-clock measurements, candidate and fold-fit counts, selected block triplets, and the three inference timing runs per readout and target. Regenerate the cost tables from these measurements with:
+The source-domain errors of all 1,728 triplets are stored in `results/source_folds/clip`, so the selection can be repeated directly:
 
 ```sh
-python paper/render_allocation_cost.py
+pip install -r requirements.txt
+python scripts/search_tpe.py             # exits selected by TPE, compared with the exhaustive winner
+python scripts/selection_stability.py    # margins, and winners after omitting one source fold
 ```
 
-To repeat the measurements, first extract the CLIP training features as described above. Run the two stages sequentially with the GPU otherwise idle:
+The order of the TPE trials can differ slightly between platforms because of floating-point rounding. This changes the statistics of single runs. In our check on a second platform, the selected exits were the same.
+
+## Full reproduction
+
+1. Obtain CASIA-CeFA, PADISI-Face, CASIA-SURF, and WMCA from their providers. They are not distributed here.
+2. Copy the `MMDG-Benchmark/` protocol lists from [MMDG++](https://github.com/lxbuaa/mmdg_plus_plus) to the root of this repository.
+3. Copy `configs/paths.example.json` to `configs/paths.json` and enter the dataset folders. Keep the original PADISI-Face file names, because they contain the subject identities.
+4. For the DINO experiment, save the [official ViT-B/16 checkpoint](https://dl.fbaipublicfiles.com/dino/dino_vitbase16_pretrain/dino_vitbase16_pretrain.pth) as `weights/dino_vitbase16_pretrain.pth`. The `clip` package downloads the CLIP weights.
+
+| Step | Command | Output |
+|---|---|---|
+| Extract features | `python scripts/extract_features.py --encoder clip` | `cache/clip` |
+| Score all triplets on the source domains | `python scripts/score_triplets.py` | `results/source_folds/clip` (included) |
+| Select the exits with TPE | `python scripts/search_tpe.py --evaluate` | `results/tpe.json` |
+| Protocols 1, 2, 2+, and 3 | `python scripts/evaluate.py` | `results/benchmark.json` |
+| Limits on the executed blocks | `python scripts/controls.py --bootstrap` | `results/controls_clip.json`, `results/bootstrap.json` |
+| Selection stability | `python scripts/selection_stability.py` | `results/selection_stability.json` |
+| GFLOPs and throughput | `python scripts/measure_cost.py` | `results/cost.json` |
+| Patch contributions | `python scripts/render_spoof_evidence.py` | `results/fig_spoof_evidence.pdf` |
+
+The DINO control uses the same steps:
 
 ```sh
-python paper/measure_allocation_cost.py --stage inference
-python paper/measure_allocation_cost.py --stage search
-python paper/render_allocation_cost.py
+python scripts/extract_features.py --encoder dino
+python scripts/score_triplets.py --encoder dino --limit 11 --splits C P S W
+python scripts/controls.py --encoder dino
 ```
 
-The inference stage uses GPU-resident inputs, FP32, and batch size one. The reported search timings are for the CASIA-CeFA held-out split (the default), starting from cached features. The tied and capped unrestricted searches each fit every candidate in each of the three source validation folds. To additionally time the other targets, pass `--targets C P S W` to the search stage. Before repeating the measurements, move the committed JSON to a separate location. The search stage resumes completed split runs recorded in that file.
+Features are stored in `cache/`. Set `OMSEE_CACHE` to use another folder. Rerunning a script replaces its result file. To score the CLIP triplets again, first move `results/source_folds/clip`, because `score_triplets.py` skips stored triplets.
 
 ## Layout
 
-- `lsts/` : data loading, metrics and templates used by the scripts.
-- `tools/` : scripts behind the paper's tables and figures.
-  - `block_exhaustive.py` : exhaustive LOSO search over the 1,728 block configurations (12 folds each).
-  - `block_search_permod.py`, `block_protocols.py`, `block_baseline.py` : shared feature, probe and bootstrap helpers.
-  - `strict_protocols.py` : Protocol 1, 2 and 2+ results with per-target selection, shared-block and fixed readouts.
-  - `p3_strict.py` : Protocol 3 search in each direction (CW to PS, PS to CW).
-  - `strict_bootstrap.py` : paired subject-level and two-level bootstrap, Holm correction.
-  - `complexity_strict.py` : GFLOPs, parameters and throughput.
-  - `paper_figs_strict.py`, `make_figs_strict.py`, `evidence_ours.py` : figure data and figures.
-  - `build_tables_strict.py` : LaTeX tables.
-  - `backbone_heads.py` : backbone comparison (frozen ImageNet-21k and DINO encoders).
-  - `block_search.py`, `block_stats.py`, `paper_figs.py`, `complexity_ours.py` : earlier analysis scripts kept for reference.
-- `results/` : outputs used by the paper.
-  - `block_exhaustive/` : LOSO fold results for all configurations and the per-target selections.
-  - `block_strict/` : Protocol 1, 2 and 2+ results, bootstrap, complexity and figure data.
-  - `block_p3_strict/` : Protocol 3 search and results.
-- `configs/paths.example.json` : template for the dataset paths. Copy it to `configs/paths.json` and edit it; that file is not tracked.
+- `omsee/encoder.py`: frozen CLIP and DINO encoders with the patch average after each block
+- `omsee/readout.py`: linear readout, missing modalities, source-only objective, and selection
+- `omsee/data.py`, `omsee/metrics.py`, `omsee/subjects.py`: data loading, HTER and AUC, subject resampling
+- `scripts/`: one script for each experiment
+- `results/`: results reported in the paper
 
-## Data
-
-The MMDG datasets (CASIA-CeFA, PADISI-Face, CASIA-SURF, WMCA) are not included. Obtain them from their providers under their own licences, and point `configs/paths.json` at them.
-
-## Environment
-
-See `requirements.txt`. The CLIP package is installed from the OpenAI repository, and the backbone study also needs `open_clip`.
-
-## Notes
-
-- The per-target selection is read from the stored LOSO folds in `results/block_exhaustive/loso_all.jsonl`. It does not use the held-out dataset's training or test images.
-- Published values in the paper's comparison tables are copied from the cited papers. They are not reproduced here.
-- The manuscript source is not part of this repository.
+GFLOPs count multiplications and additions separately. Results of the other methods in the paper are taken from their publications.
 
 ## License
 
-MIT (see `LICENSE`).
+MIT, see [LICENSE](LICENSE). The datasets, the protocol lists, and the pretrained weights have their own licenses.
