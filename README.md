@@ -50,6 +50,7 @@ The order of the TPE trials can differ slightly between platforms because of flo
 | Score all triplets on the source domains | `python scripts/score_triplets.py` | `results/source_folds/clip` (included) |
 | Select the exits with TPE | `python scripts/search_tpe.py --evaluate` | `results/tpe.json` |
 | Separate exits, common exit, and block 12 under Protocols 1, 2, 2+, and 3 | `python scripts/evaluate.py` | `results/benchmark.json` |
+| Bootstrap intervals and AUC by attack type | `python scripts/intervals_and_attacks.py` | `results/intervals_and_attacks.json` |
 | Selection stability | `python scripts/selection_stability.py` | `results/selection_stability.json` |
 | GFLOPs and throughput | `python scripts/measure_cost.py` | `results/cost.json` |
 | Patch contributions | `python scripts/render_spoof_evidence.py` | `results/fig_spoof_evidence.pdf` |

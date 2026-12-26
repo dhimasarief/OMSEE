@@ -1,0 +1,135 @@
+{
+  "targets": {
+    "C": {
+      "clusters": 507,
+      "AUC_by_attack": {
+        "2D": {
+          "samples": 3600,
+          "separate": 95.7541435185185,
+          "common": 90.19300925925927,
+          "block12": 87.17513888888888
+        },
+        "mask 0": {
+          "samples": 509,
+          "separate": 99.41306483300589,
+          "common": 99.3320235756385,
+          "block12": 99.52226588081206
+        },
+        "mask 1": {
+          "samples": 1430,
+          "separate": 98.11276223776223,
+          "common": 98.81928904428904,
+          "block12": 98.94248251748252
+        }
+      }
+    },
+    "P": {
+      "clusters": 667,
+      "AUC_by_attack": {}
+    },
+    "S": {
+      "clusters": 600,
+      "AUC_by_attack": {
+        "cut photograph e_b": {
+          "samples": 1782,
+          "separate": 97.8277528370121,
+          "common": 98.48085796233944,
+          "block12": 95.23073325851104
+        },
+        "cut photograph e_s": {
+          "samples": 1797,
+          "separate": 97.36154393124343,
+          "common": 98.08078278612501,
+          "block12": 94.84300995486305
+        },
+        "cut photograph en_b": {
+          "samples": 1794,
+          "separate": 98.94404186795491,
+          "common": 97.92038275733927,
+          "block12": 95.87588257153476
+        },
+        "cut photograph en_s": {
+          "samples": 1794,
+          "separate": 99.02607456955282,
+          "common": 98.2143564969652,
+          "block12": 96.6531339031339
+        },
+        "cut photograph enm_b": {
+          "samples": 1797,
+          "separate": 99.03011191491991,
+          "common": 97.84764731342361,
+          "block12": 95.30640573795833
+        },
+        "cut photograph enm_s": {
+          "samples": 1800,
+          "separate": 99.22388888888887,
+          "common": 98.1314197530864,
+          "block12": 96.5254012345679
+        }
+      }
+    },
+    "W": {
+      "clusters": 34,
+      "AUC_by_attack": {
+        "fake head": {
+          "samples": 51,
+          "separate": 99.98863313441319,
+          "common": 100.0,
+          "block12": 100.0
+        },
+        "flexible mask": {
+          "samples": 411,
+          "separate": 99.52607637786946,
+          "common": 99.57403293487076,
+          "block12": 99.90690785993866
+        },
+        "glasses": {
+          "samples": 66,
+          "separate": 91.58981115502854,
+          "common": 99.81993851559069,
+          "block12": 99.89020641194554
+        },
+        "paper mask": {
+          "samples": 213,
+          "separate": 99.6706810913792,
+          "common": 100.0,
+          "block12": 100.0
+        },
+        "print": {
+          "samples": 198,
+          "separate": 100.0,
+          "common": 99.9970721709852,
+          "block12": 100.0
+        },
+        "replay": {
+          "samples": 240,
+          "separate": 100.0,
+          "common": 99.14492753623189,
+          "block12": 100.0
+        },
+        "rigid mask": {
+          "samples": 147,
+          "separate": 97.64172335600907,
+          "common": 99.66084984718523,
+          "block12": 99.99605639357192
+        }
+      }
+    }
+  },
+  "difference_from_separate_pp": {
+    "common": {
+      "difference": 2.350229448612567,
+      "ci95": [
+        0.9606893451085756,
+        3.332640126211559
+      ]
+    },
+    "block12": {
+      "difference": 3.569036404277945,
+      "ci95": [
+        2.2785493895501885,
+        4.5473918294083955
+      ]
+    }
+  }
+}
